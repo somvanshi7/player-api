@@ -44,10 +44,24 @@ public class PlayerService {
     public boolean deletePlayer(Integer id){
         return players.removeIf(p->Objects.equals(p.getId(),id));
     }
-    public Player getSamplePlayer(){
-        return players.get(0);
-    }
     public List<Player> getAllPlayers(){
         return players;
+    }
+    public List<Player> getPlayerByClub(String clubName){
+        List<Player> playersByClub = new ArrayList<>();
+        for(Player p : players){
+            if(p.getClubName().equalsIgnoreCase(clubName)) playersByClub.add(p);
+        }
+        return playersByClub;
+    }
+    public Optional<Player> incrementPlayerGoal(Integer id){
+        for(Player p : players){
+            if(Objects.equals(p.getId(),id)){
+                int currGoals = p.getGoals();
+                p.setGoals(currGoals+1);
+                return Optional.of(p);
+            }
+        }
+        return Optional.empty();
     }
 }

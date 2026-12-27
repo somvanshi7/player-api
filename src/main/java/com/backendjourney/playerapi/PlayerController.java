@@ -22,10 +22,6 @@ public class PlayerController {
     PlayerController(PlayerService playerService){
         this.playerService= playerService;
     }
-    @GetMapping("/sample")
-    public Player getSample(){
-        return playerService.getSamplePlayer();
-    }
     @GetMapping()
     public List<Player> getAll(){
         return playerService.getAllPlayers();
@@ -57,6 +53,18 @@ public class PlayerController {
         if(deleted){
             return ResponseEntity.noContent().build();
         }
+        return ResponseEntity.notFound().build();
+    }
+    @GetMapping("/club/{clubName}")
+    public ResponseEntity<List<Player>> getPlayersByClubName(@PathVariable String clubName){
+        List<Player> clubPlayers = playerService.getPlayerByClub(clubName);
+        if(clubPlayers.isEmpty()) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(clubPlayers);
+    }
+    @PutMapping("/{id}/score")
+    public ResponseEntity<Player> recordGoal(@PathVariable int id){
+        Optional<Player> player =playerService.incrementPlayerGoal(id);
+        if(player.isPresent()) return ResponseEntity.ok(player.get());
         return ResponseEntity.notFound().build();
     }
 }
